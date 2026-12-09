@@ -1,0 +1,7 @@
+.venv/
+data/
+mlruns/
+.env
+__pycache__/
+.ipynb_checkpoints/
+node_modules/
