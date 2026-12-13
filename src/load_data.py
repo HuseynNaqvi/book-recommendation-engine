@@ -4,6 +4,8 @@ import psycopg2
 from dotenv import load_dotenv
 from sqlalchemy import create_engine
 
+#WARNING: RERUNNING THE SCRIPT ALSO EMPTIES RECOMMENDATIONS TABLE
+
 load_dotenv()
 
 host=os.getenv("POSTGRES_HOST")
