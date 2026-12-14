@@ -34,6 +34,7 @@ export default function BookCard({ book, onSelect }) {
         <Group gap="xs" mt={4}>
           <Badge variant="light" color="orange">★ {Number(book.average_rating).toFixed(2)}</Badge>
           {match != null && <Badge variant="filled" color="teal">{match}% match</Badge>}
+          {book.my_rating != null && <Badge variant="filled" color="yellow" c="dark">You: {book.my_rating}★</Badge>}
         </Group>
       </Stack>
     </Card>

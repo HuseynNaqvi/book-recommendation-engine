@@ -58,3 +58,7 @@ def recommendations(book_id: int):
         id=book_id,
     )
     return {"book": book[0], "recommendations": recs}
+
+from backend.users import router as users_router  # noqa: E402
+
+app.include_router(users_router)

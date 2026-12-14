@@ -1,87 +1,86 @@
-import { useEffect, useState } from "react";
-import { Container, Stack, Text, TextInput, Title } from "@mantine/core";
-import { useDebouncedValue } from "@mantine/hooks";
-import { getPopular, searchBooks } from "./api";
-import BookGrid from "./components/BookGrid";
+import { useState } from "react";
+import { Container } from "@mantine/core";
 import Detail from "./components/Detail";
+import Discover from "./components/Discover";
+import ForYou from "./components/ForYou";
+import Header from "./components/Header";
+import LoginModal from "./components/LoginModal";
+import MyRatings from "./components/MyRatings";
+
+const STORAGE_KEY = "bookrec_profile";
+
+function loadProfile() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+function saveProfile(profile) {
+  try {
+    if (profile) localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
+    else localStorage.removeItem(STORAGE_KEY);
+  } catch {
+    /* storage unavailable: the profile just won't persist */
+  }
+}
 
 export default function App() {
-  const [query, setQuery] = useState("");
-  const [debounced] = useDebouncedValue(query.trim(), 300);
-  const [popular, setPopular] = useState({ data: null, error: null });
-  const [results, setResults] = useState({ data: null, error: null, loading: false });
+  const [profile, setProfile] = useState(loadProfile);
+  const [view, setView] = useState("discover");
   const [selected, setSelected] = useState(null);
+  const [loginOpen, setLoginOpen] = useState(false);
 
-  useEffect(() => {
-    getPopular()
-      .then((data) => setPopular({ data, error: null }))
-      .catch((e) => setPopular({ data: null, error: e.message }));
-  }, []);
+  const changeView = (v) => {
+    setSelected(null);
+    setView(v);
+  };
 
-  useEffect(() => {
-    if (debounced.length < 2) {
-      setResults({ data: null, error: null, loading: false });
-      return;
-    }
-    let cancelled = false;
-    setResults((r) => ({ ...r, loading: true }));
-    searchBooks(debounced)
-      .then((data) => !cancelled && setResults({ data, error: null, loading: false }))
-      .catch((e) => !cancelled && setResults({ data: null, error: e.message, loading: false }));
-    return () => {
-      cancelled = true;
-    };
-  }, [debounced]);
+  const handleLogin = (p) => {
+    setProfile(p);
+    saveProfile(p);
+    setLoginOpen(false);
+  };
 
+  const handleLogout = () => {
+    setProfile(null);
+    saveProfile(null);
+  };
+
+  const openLogin = () => setLoginOpen(true);
+
+  let content;
   if (selected !== null) {
-    return (
-      <Container size="xl" py="xl">
-        <Detail bookId={selected} onBack={() => setSelected(null)} onSelect={setSelected} />
-      </Container>
+    content = (
+      <Detail
+        bookId={selected}
+        profile={profile}
+        onBack={() => setSelected(null)}
+        onSelect={setSelected}
+        onNeedLogin={openLogin}
+      />
     );
+  } else if (view === "foryou") {
+    content = <ForYou profile={profile} onSelect={setSelected} onNeedLogin={openLogin} />;
+  } else if (view === "ratings") {
+    content = <MyRatings profile={profile} onSelect={setSelected} onNeedLogin={openLogin} />;
+  } else {
+    content = <Discover onSelect={setSelected} />;
   }
 
-  const searching = debounced.length >= 2;
-
   return (
-    <Container size="xl" py="xl">
-      <Stack gap="xl">
-        <Stack gap="sm" align="center" ta="center" py="xl">
-          <Title order={1} fz={{ base: 34, sm: 52 }}>Find your next read</Title>
-          <Text c="dimmed" maw={520}>
-            Search for a book you loved and get recommendations learned from 6 million reader ratings.
-          </Text>
-          <TextInput
-            value={query}
-            onChange={(e) => setQuery(e.currentTarget.value)}
-            placeholder="Search by title or author…"
-            size="lg"
-            radius="xl"
-            w="100%"
-            maw={560}
-            mt="md"
-          />
-        </Stack>
-
-        <Title order={2}>{searching ? `Results for “${debounced}”` : "Most-rated books"}</Title>
-
-        {searching ? (
-          <BookGrid
-            books={results.data}
-            loading={results.loading}
-            error={results.error}
-            onSelect={setSelected}
-            emptyText="No books match that search."
-          />
-        ) : (
-          <BookGrid
-            books={popular.data}
-            loading={!popular.data && !popular.error}
-            error={popular.error}
-            onSelect={setSelected}
-          />
-        )}
-      </Stack>
+    <Container size="xl" py="lg">
+      <Header
+        view={view}
+        onView={changeView}
+        profile={profile}
+        onLoginClick={openLogin}
+        onLogout={handleLogout}
+      />
+      {content}
+      <LoginModal opened={loginOpen} onClose={() => setLoginOpen(false)} onLogin={handleLogin} />
     </Container>
   );
 }
