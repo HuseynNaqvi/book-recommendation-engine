@@ -1,30 +1,156 @@
-:root[data-mantine-color-scheme="dark"] {
-  --mantine-color-body: #121110;
+:root[data-mantine-color-scheme="light"] {
+  --mantine-color-body: #fcfaf4;
+  --mantine-color-text: #193b30;
+  --mantine-color-dimmed: #61695e;
+  --ink: #164933;
+  --line: #dedccc;
+  --paper: #fffcf5;
 }
 
-body {
-  background-image: radial-gradient(1200px 500px at 50% -10%, rgba(255, 166, 43, 0.1), transparent 60%);
-  background-repeat: no-repeat;
+#root > .mantine-Container-root {
+  max-width: 1260px;
+  padding-inline: clamp(16px, 4vw, 52px);
+  padding-bottom: 64px;
 }
 
-.book-card {
-  cursor: pointer;
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
+.masthead {
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 28px;
 }
-
-.book-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
-}
-
-.cover-fallback {
+.masthead h3 {
   display: flex;
   align-items: center;
-  justify-content: center;
+  gap: 10px;
+  letter-spacing: -.035em;
+  font-size: 23px;
+}
+.masthead .mantine-SegmentedControl-root {
+  background: transparent;
+  border-radius: 0;
+}
+.masthead .mantine-SegmentedControl-indicator {
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  border-bottom: 2px solid #b38742;
+}
+.masthead .mantine-SegmentedControl-control::before { display: none; }
+.masthead .mantine-SegmentedControl-label {
+  padding: 10px 18px;
+  font-weight: 600;
+  color: #606960;
+}
+.masthead .mantine-SegmentedControl-label[data-active] { color: var(--ink); }
+.masthead > .mantine-Group-root { max-width: 100%; overflow-wrap: anywhere; }
+.mantine-Button-root { border-radius: 999px; }
+.masthead > button { padding-inline: 25px; height: 40px; }
+
+.hero {
+  padding: clamp(34px, 4vw, 56px);
+  background: url("./shelf.svg") 96% center / 38% auto no-repeat,
+    linear-gradient(110deg, #f5efdf, #eee9d6);
+  border: 1px solid #e8dec5;
+  border-radius: 22px;
+}
+.hero > * { width: 57%; }
+.hero h1 {
+  font-size: clamp(36px, 4.3vw, 60px);
+  line-height: 1.13;
+  letter-spacing: -.045em;
+  color: var(--ink);
+}
+.hero em { font-family: Georgia, serif; font-weight: 400; }
+.hero p { line-height: 1.7; text-wrap: pretty; }
+.hero .mantine-TextInput-root { width: 55%; }
+.hero .mantine-Input-input {
+  background: var(--paper);
+  border: 1px solid #d6c9ae;
+  box-shadow: 0 5px 12px #513a1310;
+  font-size: 16px;
+  padding-left: 52px;
+  height: 56px;
+}
+.hero .mantine-Input-section { color: var(--ink); width: 54px; }
+.hero input::placeholder { color: #707364; }
+.hero input:focus { outline: 2px solid var(--ink); }
+h2.mantine-Title-root {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  letter-spacing: -.025em;
+  overflow-wrap: anywhere;
+  font-size: clamp(24px, 3vw, 32px);
+}
+h2.mantine-Title-root::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--line);
+}
+.book-card.mantine-Card-root {
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  overflow: visible;
+  transition: transform .2s ease;
+}
+.book-card > .mantine-Card-section:first-child {
+  margin: 0;
+  border-radius: 4px 10px 10px 4px;
+  overflow: hidden;
+  box-shadow: 1px 3px 5px #39290c1a, 0 10px 18px -7px #39290c40;
+  position: relative;
+}
+.book-card > .mantine-Card-section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #0003, #fff2 2%, #0002 4%, transparent 6%);
+  pointer-events: none;
+}
+.book-card .mantine-Stack-root { margin-top: 18px; }
+.book-card .mantine-Stack-root > p:first-child { font-size: 18px; letter-spacing: -.02em; }
+.book-card .mantine-Badge-root:first-child,
+.mantine-Badge-root[data-variant="light"] { color: #885607; background: #faedce; }
+.mantine-SimpleGrid-root { row-gap: 34px; }
+.cover-fallback {
+  display: grid;
+  place-items: center;
   text-align: center;
-  padding: 12px;
-  font-family: "Playfair Display", serif;
-  font-weight: 700;
-  color: #f3e9d2;
-  background: linear-gradient(160deg, #3b2f22, #1c1713);
+  padding: 14%;
+  font: 700 clamp(16px, 1.55vw, 24px)/1.35 "Playfair Display", Georgia, serif;
+  color: #fff1cc;
+  background: linear-gradient(135deg, #34644e, #0e3428);
+  outline: 1px solid #d0b070;
+  outline-offset: -10px;
+  overflow-wrap: anywhere;
+}
+.cover-fallback span { max-height: 100%; overflow: hidden; }
+.mantine-Modal-content, .mantine-Modal-header { background: var(--paper); }
+.mantine-Modal-title { font: 700 25px "Playfair Display", Georgia, serif; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .book-card:hover { transform: translateY(-5px); }
+}
+@media (max-width: 850px) {
+  .masthead .mantine-SegmentedControl-root { order: 3; width: 100%; }
+  .masthead .mantine-SegmentedControl-label { padding-inline: 5px; }
+}
+@media (max-width: 680px) {
+  .masthead h3 { font-size: 18px; gap: 6px; }
+  .masthead h3 svg { width: 26px; }
+  .masthead > button { padding-inline: 14px; }
+  .hero {
+    background-position: center 8px, center;
+    background-size: 172px auto, cover;
+    padding: 132px 16px 26px;
+    text-align: center;
+    align-items: center;
+  }
+  .hero > *, .hero .mantine-TextInput-root { width: 100%; }
+  .hero p { font-size: 14px; }
+  .hero .mantine-Input-input { padding-left: 36px; padding-right: 10px; }
+  .hero .mantine-Input-section { width: 36px; }
+  .book-card .mantine-Stack-root > p:first-child { font-size: 16px; }
 }

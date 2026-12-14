@@ -35,12 +35,14 @@ export default function Discover({ onSelect }) {
 
   return (
     <Stack gap="xl">
-      <Stack gap="sm" align="center" ta="center" py="xl">
-        <Title order={1} fz={{ base: 34, sm: 52 }}>Find your next read</Title>
+      <Stack className="hero" gap="sm">
+        <Title order={1} fz={{ base: 34, sm: 52 }}>Find your <em>next read</em></Title>
         <Text c="dimmed" maw={520}>
           Search for a book you loved and get recommendations learned from 6 million reader ratings.
         </Text>
         <TextInput
+          aria-label="Search by title or author"
+          leftSection={<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>}
           value={query}
           onChange={(e) => setQuery(e.currentTarget.value)}
           placeholder="Search by title or author…"

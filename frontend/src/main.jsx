@@ -6,7 +6,8 @@ import { MantineProvider, createTheme } from "@mantine/core";
 import App from "./App.jsx";
 
 const theme = createTheme({
-  primaryColor: "orange",
+  primaryColor: "forest",
+  colors: { forest: ["#eef5ee", "#dae8de", "#b6d4c2", "#90b89f", "#67977d", "#43775f", "#245943", "#174632", "#123c2c", "#102f24"] },
   fontFamily: "Inter, sans-serif",
   headings: { fontFamily: '"Playfair Display", serif' },
   defaultRadius: "md",
@@ -14,7 +15,7 @@ const theme = createTheme({
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <MantineProvider theme={theme} defaultColorScheme="dark">
+    <MantineProvider theme={theme} forceColorScheme="light">
       <App />
     </MantineProvider>
   </StrictMode>
