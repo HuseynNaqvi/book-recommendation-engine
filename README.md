@@ -2,6 +2,8 @@
 
 [Try the live demo](https://book-engine-ep6q.onrender.com) · [Explore the API](https://book-recommendation-engine-80wt.onrender.com/docs) · [View evaluation results](docs/results.csv)
 
+[![Book Recommender homepage with title and author search and the five most-rated books](docs/homepage.png)](https://book-engine-ep6q.onrender.com)
+
 Find books similar to a favorite title or rate several books to get a personalized reading list. The engine uses **5,976,479 ratings from 53,424 readers** to identify similarities among **10,000 books** in the [Goodbooks-10k dataset](https://github.com/zygmuntz/goodbooks-10k).
 
 Try searching for *Animal Farm* and opening George Orwell’s book. Under **Readers also liked**, you’ll find titles such as *1984* and *Lord of the Flies*. To try **For you**, sign in with a demo username and rate a few books.
